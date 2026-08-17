@@ -1,0 +1,1760 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Brain Battle PRO 4.0</title>
+
+<style>
+:root{
+ --bg:#070b18;
+ --card:#111a31;
+ --card2:#192541;
+ --border:#2c3b64;
+ --text:#fff;
+ --muted:#9ba8c5;
+ --primary:#6c63ff;
+ --cyan:#00d9ff;
+ --green:#19d39a;
+ --red:#ff5577;
+ --gold:#ffc857;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{
+ font-family:Arial,sans-serif;
+ background:radial-gradient(circle at top,#26356c,transparent 40%),var(--bg);
+ color:var(--text);
+ min-height:100vh;
+}
+button,input,select{font:inherit}
+button{cursor:pointer}
+.sidebar{
+ position:fixed;left:0;top:0;bottom:0;width:250px;
+ background:#0b1125;border-right:1px solid var(--border);
+ padding:20px 14px;z-index:10;
+}
+.logo{text-align:center;font-size:27px;font-weight:900}
+.logo span{color:var(--cyan)}
+.creator{text-align:center;color:var(--muted);font-size:10px;margin:5px 0 20px}
+.creator b{display:block;color:var(--cyan);font-size:14px;margin-top:5px}
+.school{
+ background:linear-gradient(135deg,#293778,#141b3c);
+ border:1px solid #3b4b78;padding:13px;border-radius:14px;
+ text-align:center;margin-bottom:18px
+}
+.school small{color:#aab6d2}
+.school b{display:block;font-size:12px;margin-top:5px}
+.nav button{
+ width:100%;border:0;background:transparent;color:var(--muted);
+ padding:12px;border-radius:10px;text-align:left;margin:3px 0
+}
+.nav button:hover,.nav button.active{background:#263354;color:#fff}
+.main{margin-left:250px;padding:20px}
+.topbar{display:flex;justify-content:space-between;align-items:center;margin-bottom:20px}
+.topRight{display:flex;align-items:center;gap:10px}
+.icon{border:1px solid var(--border);background:var(--card);color:var(--text);padding:10px;border-radius:10px}
+.mobileMenu{display:none}
+.page{display:none}
+.page.active{display:block}
+.hero{
+ padding:28px;border-radius:20px;
+ background:linear-gradient(135deg,#2b3979,#161d40);
+ border:1px solid #3b4b78;margin-bottom:16px
+}
+.hero h1{font-size:34px;margin-bottom:8px}
+.hero p{color:#c2cbe0;line-height:1.6}
+.heroCreator{margin-top:18px;padding-top:13px;border-top:1px solid #4b5880}
+.heroCreator span{display:block;color:var(--cyan);margin-top:5px}
+.card{
+ background:var(--card);border:1px solid var(--border);
+ border-radius:16px;padding:19px;margin-bottom:15px
+}
+.stats{display:grid;grid-template-columns:repeat(5,1fr);gap:12px}
+.stat small{color:var(--muted)}
+.stat strong{display:block;font-size:25px;margin-top:6px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.cardButton{cursor:pointer;transition:.2s}
+.cardButton:hover{transform:translateY(-4px);border-color:var(--primary)}
+.bigIcon{font-size:38px;margin-bottom:8px}
+.muted{color:var(--muted);line-height:1.6}
+.btn{
+ border:0;border-radius:10px;padding:11px 16px;
+ background:var(--primary);color:white;font-weight:bold
+}
+.btn.gray{background:#293657}
+.btn.red{background:#9c2949}
+.progress{height:9px;background:#293554;border-radius:20px;overflow:hidden;margin-top:9px}
+.progress div{
+ height:100%;width:0;
+ background:linear-gradient(90deg,var(--primary),var(--cyan));
+ transition:.3s
+}
+.formGrid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+input,select{
+ width:100%;padding:12px;border-radius:10px;
+ border:1px solid var(--border);background:var(--card2);
+ color:var(--text);outline:none
+}
+.quizBox{max-width:850px;margin:auto}
+.gameInfo{display:flex;justify-content:space-between;gap:10px;color:var(--muted);flex-wrap:wrap}
+.question{font-size:27px;line-height:1.4;margin:23px 0}
+.answers{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.answer{
+ background:var(--card2);color:var(--text);
+ border:2px solid transparent;padding:15px;border-radius:12px;
+ text-align:left
+}
+.answer:hover{border-color:var(--primary)}
+.answer.correct{border-color:var(--green);background:#104a3b}
+.answer.wrong{border-color:var(--red);background:#512035}
+.result{text-align:center;padding:35px}
+.finalScore{font-size:55px;color:var(--cyan);font-weight:900;margin:15px}
+.subject{
+ padding:20px;text-align:center;border:1px solid var(--border);
+ border-radius:15px;background:var(--card);cursor:pointer
+}
+.subject:hover{border-color:var(--cyan);transform:translateY(-3px)}
+.subjectIcon{font-size:35px;margin-bottom:8px}
+.badge{
+ display:inline-block;padding:7px 11px;border-radius:20px;
+ background:var(--card2);margin:4px
+}
+.tableWrap{overflow-x:auto}
+table{width:100%;border-collapse:collapse}
+th,td{padding:13px;border-bottom:1px solid var(--border);text-align:left}
+th{color:var(--muted)}
+.chat{height:370px;overflow-y:auto}
+.message{max-width:80%;padding:12px 15px;border-radius:14px;margin:10px 0;line-height:1.5}
+.message.ai{background:var(--card2);border:1px solid var(--border)}
+.message.user{background:var(--primary);margin-left:auto}
+.chatInput{display:flex;gap:10px;margin-top:12px}
+.chatInput input{flex:1}
+footer{
+ text-align:center;color:var(--muted);padding:28px 10px;
+ margin-top:25px;border-top:1px solid var(--border)
+}
+footer b{color:var(--cyan)}
+.toast{
+ position:fixed;right:20px;bottom:20px;
+ background:#202c51;color:white;padding:14px 18px;
+ border-radius:11px;display:none;z-index:9999
+}
+.loginScreen{
+ position:fixed;inset:0;background:#070b18;
+ display:none;align-items:center;justify-content:center;
+ z-index:50000;padding:20px
+}
+.loginBox{
+ width:min(430px,100%);background:#111a31;
+ border:1px solid #35456d;border-radius:22px;padding:28px
+}
+.loginLogo{text-align:center;font-size:35px;font-weight:900}
+.loginLogo span{color:var(--cyan)}
+.loginBox label{display:block;margin-top:14px;margin-bottom:6px;color:#b6c1db}
+.loginInfo{text-align:center;color:#8997b7;font-size:12px;margin-top:15px;line-height:1.6}
+.mobileNav{
+ display:none;position:fixed;top:0;left:0;width:280px;height:100vh;
+ background:#0d142b;z-index:9999;padding:18px
+}
+.mobileHeader{display:flex;justify-content:space-between;margin-bottom:18px}
+.mobileHeader button,.mobileNav>button{
+ border:0;border-radius:10px;padding:12px
+}
+.mobileNav>button{
+ display:block;width:100%;margin:5px 0;text-align:left;
+ background:#1b2747;color:#fff
+}
+.chart{
+ display:flex;align-items:end;gap:10px;height:190px;
+ padding:15px;background:var(--card2);border-radius:14px
+}
+.bar{
+ flex:1;background:linear-gradient(to top,var(--primary),var(--cyan));
+ border-radius:7px 7px 0 0;position:relative
+}
+.bar span{
+ position:absolute;bottom:-24px;left:50%;
+ transform:translateX(-50%);font-size:11px;color:var(--muted)
+}
+@media(max-width:900px){
+ .sidebar{display:none}
+ .main{margin-left:0;padding:15px}
+ .mobileMenu{display:block}
+ .stats{grid-template-columns:repeat(3,1fr)}
+ .grid{grid-template-columns:1fr 1fr}
+}
+@media(max-width:600px){
+ .hero{padding:20px 16px}
+ .hero h1{font-size:25px}
+ .stats{grid-template-columns:1fr 1fr}
+ .grid{grid-template-columns:1fr}
+ .formGrid{grid-template-columns:1fr}
+ .answers{grid-template-columns:1fr}
+ .question{font-size:21px}
+ .topRight span{display:none}
+ .chatInput{flex-direction:column}
+}
+</style>
+</head>
+
+<body>
+
+<!-- LOGIN -->
+<div id="loginScreen" class="loginScreen">
+<div class="loginBox">
+
+<div class="loginLogo">🧠 Brain<span>Battle</span></div>
+
+<p style="text-align:center;color:#9ba8c5;margin:6px 0 18px">
+PRO 4.0
+</p>
+
+<label>Your Name</label>
+<input id="loginName" placeholder="Enter your name">
+
+<label>Account</label>
+<select id="loginRole">
+<option value="student">Student</option>
+<option value="teacher">Teacher</option>
+</select>
+
+<button class="btn" style="width:100%;margin-top:18px" onclick="login()">
+🚀 Enter Brain Battle
+</button>
+
+<div class="loginInfo">
+Created & Developed by <b>Malak Talha</b><br>
+Alazhar Educational Institute
+</div>
+
+</div>
+</div>
+
+
+<!-- MOBILE NAV -->
+<div id="mobileNav" class="mobileNav">
+
+<div class="mobileHeader">
+<b>🧠 Brain Battle</b>
+<button onclick="closeMobile()">✕</button>
+</div>
+
+<button onclick="go('home')">🏠 Dashboard</button>
+<button onclick="go('quiz')">🎮 Quiz Arena</button>
+<button onclick="go('ai')">🤖 AI Tutor</button>
+<button onclick="go('study')">📚 Study Room</button>
+<button onclick="go('analytics')">📊 Analytics</button>
+<button onclick="go('leaderboard')">🏆 Leaderboard</button>
+<button onclick="go('profile')">👤 Profile</button>
+<button onclick="go('settings')">⚙️ Settings</button>
+
+</div>
+
+
+<!-- SIDEBAR -->
+<aside class="sidebar">
+
+<div class="logo">🧠 Brain<span>Battle</span></div>
+
+<div class="creator">
+CREATED & DEVELOPED BY
+<b>Malak Talha</b>
+</div>
+
+<div class="school">
+<small>EDUCATIONAL PLATFORM</small>
+<b>🏫 Alazhar Educational Institute</b>
+</div>
+
+<nav class="nav">
+
+<button class="active" onclick="go('home',this)">🏠 Dashboard</button>
+<button onclick="go('quiz',this)">🎮 Quiz Arena</button>
+<button onclick="go('ai',this)">🤖 AI Tutor</button>
+<button onclick="go('study',this)">📚 Study Room</button>
+<button onclick="go('analytics',this)">📊 Analytics</button>
+<button onclick="go('leaderboard',this)">🏆 Leaderboard</button>
+<button onclick="go('profile',this)">👤 Profile</button>
+<button onclick="go('teacher',this)">👨‍🏫 Teacher</button>
+<button onclick="go('settings',this)">⚙️ Settings</button>
+
+</nav>
+</aside>
+
+
+<main class="main">
+
+<header class="topbar">
+
+<div style="display:flex;align-items:center;gap:10px">
+<button class="icon mobileMenu" onclick="openMobile()">☰</button>
+<h2 id="pageTitle">Dashboard</h2>
+</div>
+
+<div class="topRight">
+
+<button class="icon" onclick="toggleTheme()">🌙</button>
+
+<div style="width:42px;height:42px;border-radius:50%;
+display:grid;place-items:center;
+background:linear-gradient(135deg,#6c63ff,#00d9ff)">
+🧠
+</div>
+
+<span>
+<b id="topName">Student</b><br>
+<small class="muted" id="topRole">Student</small>
+</span>
+
+</div>
+</header>
+
+
+<!-- HOME -->
+<section id="home" class="page active">
+
+<div class="hero">
+
+<h1>🧠 Brain Battle PRO 4.0</h1>
+
+<p>
+A smarter way to learn, practice and challenge your brain.
+</p>
+
+<div class="heroCreator">
+<b>Created & Developed by Malak Talha</b>
+<span>🏫 Alazhar Educational Institute</span>
+</div>
+
+</div>
+
+
+<div class="stats">
+
+<div class="card stat">
+<small>⭐ XP</small>
+<strong id="xp">0</strong>
+</div>
+
+<div class="card stat">
+<small>🪙 Coins</small>
+<strong id="coins">100</strong>
+</div>
+
+<div class="card stat">
+<small>🔥 Streak</small>
+<strong id="streak">0</strong>
+</div>
+
+<div class="card stat">
+<small>🎮 Games</small>
+<strong id="games">0</strong>
+</div>
+
+<div class="card stat">
+<small>🏆 Best</small>
+<strong id="best">0</strong>
+</div>
+
+</div>
+
+
+<div class="card">
+
+<div style="display:flex;justify-content:space-between">
+<b>Level <span id="level">1</span></b>
+<span id="levelText">0 / 100 XP</span>
+</div>
+
+<div class="progress">
+<div id="xpBar"></div>
+</div>
+
+</div>
+
+
+<h2 style="margin:25px 0 13px">🚀 Quick Access</h2>
+
+<div class="grid">
+
+<div class="card cardButton" onclick="go('quiz')">
+<div class="bigIcon">🧠</div>
+<h3>Quiz Arena</h3>
+<p class="muted">250+ questions.</p>
+</div>
+
+<div class="card cardButton" onclick="go('ai')">
+<div class="bigIcon">🤖</div>
+<h3>AI Tutor</h3>
+<p class="muted">Ask study questions.</p>
+</div>
+
+<div class="card cardButton" onclick="go('study')">
+<div class="bigIcon">📚</div>
+<h3>Study Room</h3>
+<p class="muted">Subjects and notes.</p>
+</div>
+
+<div class="card cardButton" onclick="go('analytics')">
+<div class="bigIcon">📊</div>
+<h3>Analytics</h3>
+<p class="muted">Track your progress.</p>
+</div>
+
+<div class="card cardButton" onclick="go('leaderboard')">
+<div class="bigIcon">🏆</div>
+<h3>Leaderboard</h3>
+<p class="muted">Compete with others.</p>
+</div>
+
+<div class="card cardButton" onclick="go('profile')">
+<div class="bigIcon">👤</div>
+<h3>Profile</h3>
+<p class="muted">View your account.</p>
+</div>
+
+</div>
+
+</section>
+
+
+<!-- QUIZ -->
+<section id="quiz" class="page">
+
+<div id="quizSetup" class="card">
+
+<h2>🎮 Quiz Arena</h2>
+
+<p class="muted" style="margin:8px 0 18px">
+Choose your subject and number of questions.
+</p>
+
+<div class="formGrid">
+
+<div>
+<label>Subject</label>
+<select id="quizSubject">
+<option value="mixed">🎲 Mixed</option>
+<option value="Math">➗ Mathematics</option>
+<option value="Science">🔬 Science</option>
+<option value="Computer">💻 Computer</option>
+<option value="English">📖 English</option>
+<option value="GK">🌍 General Knowledge</option>
+<option value="Geography">🗺️ Geography</option>
+<option value="History">🏛️ History</option>
+<option value="Islamiyat">🕌 Islamiyat</option>
+</select>
+</div>
+
+<div>
+<label>Questions</label>
+<select id="quizCount">
+<option value="5">5 Questions</option>
+<option value="10">10 Questions</option>
+<option value="20">20 Questions</option>
+<option value="30">30 Questions</option>
+<option value="50">50 Questions</option>
+</select>
+</div>
+
+</div>
+
+<button class="btn" style="margin-top:15px" onclick="startQuiz()">
+🚀 Start Quiz
+</button>
+
+<p class="muted" style="margin-top:12px">
+📚 Question Bank: <b id="questionTotal"></b> questions
+</p>
+
+</div>
+
+
+<div id="quizArea" class="quizBox" style="display:none">
+
+<div class="card">
+
+<div class="gameInfo">
+
+<span>Question <b id="qNum"></b></span>
+<span>⏱️ <b id="qTimer">15</b></span>
+<span>⭐ <b id="qScore">0</b></span>
+
+</div>
+
+<div class="progress">
+<div id="qProgress"></div>
+</div>
+
+<h1 id="quizQuestion" class="question"></h1>
+
+<div id="quizAnswers" class="answers"></div>
+
+<button class="btn gray" style="margin-top:15px" onclick="quitQuiz()">
+Exit Quiz
+</button>
+
+</div>
+
+</div>
+
+
+<div id="quizResult" class="card result" style="display:none">
+
+<div style="font-size:60px">🏆</div>
+
+<h1>Quiz Complete!</h1>
+
+<div id="quizFinalScore" class="finalScore">0</div>
+
+<p id="quizResultText" class="muted"></p>
+
+<button class="btn" onclick="resetQuiz()">🔄 New Quiz</button>
+
+</div>
+
+</section>
+
+
+<!-- AI -->
+<section id="ai" class="page">
+
+<div class="hero">
+<h1>🤖 AI Study Tutor</h1>
+<p>Ask questions about your studies.</p>
+</div>
+
+<div class="card">
+
+<div id="chat" class="chat">
+
+<div class="message ai">
+👋 Hello! Ask me a study question.
+<br><br>
+Examples:
+<br>
+• What is HTML?
+<br>
+• Explain photosynthesis
+<br>
+• What is a fraction?
+<br>
+• What is CPU?
+</div>
+
+</div>
+
+<div class="chatInput">
+
+<input id="aiInput"
+placeholder="Ask your question..."
+onkeydown="if(event.key==='Enter')askAI()">
+
+<button class="btn" onclick="askAI()">Send</button>
+
+</div>
+
+</div>
+
+</section>
+
+
+<!-- STUDY -->
+<section id="study" class="page">
+
+<div class="hero">
+<h1>📚 Study Room</h1>
+<p>Choose a subject to open study notes.</p>
+</div>
+
+<div class="grid">
+
+<div class="subject" onclick="subject('Mathematics')">
+<div class="subjectIcon">➗</div>
+<b>Mathematics</b>
+</div>
+
+<div class="subject" onclick="subject('Science')">
+<div class="subjectIcon">🔬</div>
+<b>Science</b>
+</div>
+
+<div class="subject" onclick="subject('Computer')">
+<div class="subjectIcon">💻</div>
+<b>Computer</b>
+</div>
+
+<div class="subject" onclick="subject('English')">
+<div class="subjectIcon">📖</div>
+<b>English</b>
+</div>
+
+<div class="subject" onclick="subject('Geography')">
+<div class="subjectIcon">🗺️</div>
+<b>Geography</b>
+</div>
+
+<div class="subject" onclick="subject('History')">
+<div class="subjectIcon">🏛️</div>
+<b>History</b>
+</div>
+
+<div class="subject" onclick="subject('Islamiyat')">
+<div class="subjectIcon">🕌</div>
+<b>Islamiyat</b>
+</div>
+
+</div>
+
+<div id="studyContent" style="margin-top:20px"></div>
+
+</section>
+
+
+<!-- ANALYTICS -->
+<section id="analytics" class="page">
+
+<div class="hero">
+<h1>📊 Analytics</h1>
+<p>Track your Brain Battle progress.</p>
+</div>
+
+<div class="grid">
+
+<div class="card">
+<small class="muted">Accuracy</small>
+<h1 id="accuracy">0%</h1>
+</div>
+
+<div class="card">
+<small class="muted">Correct</small>
+<h1 id="analyticsCorrect">0</h1>
+</div>
+
+<div class="card">
+<small class="muted">Wrong</small>
+<h1 id="analyticsWrong">0</h1>
+</div>
+
+</div>
+
+<div class="card">
+
+<h2>📈 Subject Performance</h2>
+
+<div class="chart" style="margin-top:20px">
+
+<div class="bar" style="height:85%"><span>Math</span></div>
+<div class="bar" style="height:74%"><span>Science</span></div>
+<div class="bar" style="height:92%"><span>Computer</span></div>
+<div class="bar" style="height:78%"><span>English</span></div>
+<div class="bar" style="height:67%"><span>GK</span></div>
+
+</div>
+
+</div>
+
+<div class="card">
+
+<h2>🎖️ Achievements</h2>
+
+<div style="margin-top:10px">
+
+<span class="badge">🧠 Brain Explorer</span>
+<span class="badge">📚 Learner</span>
+<span class="badge">🎯 Quiz Starter</span>
+<span class="badge">🔥 Streak Player</span>
+<span class="badge">🏆 Champion</span>
+
+</div>
+
+</div>
+
+</section>
+
+
+<!-- LEADERBOARD -->
+<section id="leaderboard" class="page">
+
+<div class="card">
+
+<h2>🏆 Leaderboard</h2>
+
+<p class="muted" style="margin:8px 0 18px">
+Top Brain Battle players.
+</p>
+
+<div style="overflow-x:auto">
+
+<table>
+
+<thead>
+<tr>
+<th>Rank</th>
+<th>Player</th>
+<th>Level</th>
+<th>XP</th>
+</tr>
+</thead>
+
+<tbody id="leaderRows"></tbody>
+
+</table>
+
+</div>
+
+</div>
+
+</section>
+
+
+<!-- PROFILE -->
+<section id="profile" class="page">
+
+<div class="card" style="text-align:center;max-width:750px;margin:auto">
+
+<div style="
+width:105px;height:105px;border-radius:50%;
+display:grid;place-items:center;margin:auto auto 15px;
+font-size:48px;background:linear-gradient(135deg,#6c63ff,#00d9ff)">
+👨‍🎓
+</div>
+
+<h1 id="profileName">Student</h1>
+
+<p class="muted">Brain Battle Student</p>
+
+<div style="margin:18px">
+
+<span class="badge">⭐ Level <span id="profileLevel">1</span></span>
+<span class="badge">🪙 <span id="profileCoins">100</span></span>
+<span class="badge">🎮 <span id="profileGames">0</span></span>
+
+</div>
+
+<div class="card" style="text-align:left">
+<h3>🏫 School</h3>
+<p class="muted">Alazhar Educational Institute</p>
+</div>
+
+<div class="card" style="text-align:left">
+<h3>👨‍💻 Creator</h3>
+<p class="muted">
+Created & Developed by
+<b style="color:var(--cyan)">Malak Talha</b>
+</p>
+</div>
+
+</div>
+
+</section>
+
+
+<!-- TEACHER -->
+<section id="teacher" class="page">
+
+<div class="hero">
+<h1>👨‍🏫 Teacher Dashboard</h1>
+<p>Manage your educational platform.</p>
+</div>
+
+<div class="grid">
+
+<div class="card">
+<h3>👥 Students</h3>
+<h1>24</h1>
+<p class="muted">Active students</p>
+</div>
+
+<div class="card">
+<h3>📝 Tests</h3>
+<h1>12</h1>
+<p class="muted">Created tests</p>
+</div>
+
+<div class="card">
+<h3>📊 Average</h3>
+<h1>78%</h1>
+<p class="muted">Class performance</p>
+</div>
+
+</div>
+
+<div class="card">
+
+<h2>📢 Announcement</h2>
+
+<input id="announcement"
+placeholder="Write announcement..."
+style="margin-top:15px">
+
+<button class="btn" style="margin-top:10px"
+onclick="postAnnouncement()">
+Publish
+</button>
+
+</div>
+
+</section>
+
+
+<!-- SETTINGS -->
+<section id="settings" class="page">
+
+<div class="card">
+
+<h2>⚙️ Settings</h2>
+
+<div style="padding:18px 0;border-bottom:1px solid var(--border)">
+
+<b>Appearance</b>
+
+<p class="muted">Change website theme.</p>
+
+<button class="btn gray" style="margin-top:10px"
+onclick="toggleTheme()">
+Change Theme
+</button>
+
+</div>
+
+<div style="padding:18px 0">
+
+<b>Account</b>
+
+<p class="muted">
+Logged in as <span id="settingsName"></span>
+</p>
+
+<button class="btn red" style="margin-top:10px"
+onclick="logout()">
+Logout
+</button>
+
+</div>
+
+<div style="padding:18px 0">
+
+<b>Reset Progress</b>
+
+<p class="muted">Delete saved progress.</p>
+
+<button class="btn red" style="margin-top:10px"
+onclick="resetProgress()">
+Reset
+</button>
+
+</div>
+
+</div>
+
+</section>
+
+
+<footer>
+
+🧠 Brain Battle PRO 4.0<br>
+Created & Developed by <b>Malak Talha</b><br>
+🏫 Alazhar Educational Institute<br>
+<small>© 2026</small>
+
+</footer>
+
+</main>
+
+<div id="toast" class="toast"></div>
+
+
+<script>
+
+/* =========================================
+   BRAIN BATTLE PRO 4.0
+   CREATOR: MALAK TALHA
+   SCHOOL: ALAZHAR EDUCATIONAL INSTITUTE
+   ========================================= */
+
+
+/* ---------- QUESTION BANK ---------- */
+
+const questions=[];
+
+function add(q,o,a,c){
+ questions.push({q,o,a,c});
+}
+
+
+/* MATHEMATICS */
+
+const math=[
+["What is 12 × 8?",["86","96","106","108"],1],
+["What is 144 ÷ 12?",["10","11","12","14"],2],
+["What is 25% of 200?",["25","40","50","75"],2],
+["What is 9²?",["18","72","81","99"],2],
+["What is 15 + 27?",["40","42","44","46"],1],
+["What is 100 - 37?",["53","63","73","67"],1],
+["What is 7 × 9?",["56","63","72","81"],1],
+["What is 81 ÷ 9?",["7","8","9","10"],2],
+["What is 5³?",["15","25","100","125"],3],
+["What is 45 + 55?",["90","95","100","110"],2],
+["What is 200 ÷ 10?",["10","20","30","40"],1],
+["What is 14 × 6?",["74","84","94","104"],1],
+["What is 11 × 11?",["111","121","131","101"],1],
+["What is half of 80?",["20","30","40","50"],2],
+["What is 20% of 150?",["20","25","30","35"],2],
+["What is 3/4 of 100?",["25","50","75","80"],2],
+["What is 2 + 3 × 4?",["20","14","24","18"],1],
+["What is 64 ÷ 8?",["6","7","8","9"],2],
+["What is 13 + 19?",["30","31","32","33"],2],
+["What is 17 × 5?",["75","80","85","90"],2],
+["What is 90 ÷ 15?",["5","6","7","8"],1],
+["What is 18²?",["324","328","342","361"],0],
+["What is 50% of 90?",["35","40","45","50"],2],
+["What is 7 + 8 + 9?",["22","23","24","25"],2],
+["What is 120 - 45?",["65","70","75","80"],2],
+["What is 6 × 12?",["62","72","82","92"],2],
+["What is 144 + 56?",["190","200","210","220"],1],
+["What is 1000 ÷ 100?",["1","5","10","100"],2],
+["What is 4² + 3²?",["12","20","25","49"],2],
+["What is 30% of 300?",["60","90","100","120"],1],
+["What is 99 + 1?",["90","99","100","101"],2],
+["What is 16 × 4?",["54","64","74","84"],1],
+["What is 225 ÷ 15?",["10","15","20","25"],1],
+["What is 2⁵?",["10","16","25","32"],3],
+["What is 75 - 28?",["37","47","57","67"],1],
+["What is 8 × 11?",["78","88","98","108"],1],
+["What is 49 ÷ 7?",["5","6","7","8"],2],
+["What is 10% of 500?",["5","25","50","100"],2],
+["What is 35 + 65?",["90","95","100","105"],2],
+["What is 9 × 12?",["98","108","118","128"],1]
+];
+
+math.forEach(x=>add(x[0],x[1],x[2],"Math"));
+
+
+/* SCIENCE */
+
+const science=[
+["Which planet is called the Red Planet?",["Earth","Mars","Venus","Jupiter"],1],
+["Which organ pumps blood?",["Brain","Lungs","Heart","Kidney"],2],
+["Water freezes at?",["0°C","10°C","50°C","100°C"],0],
+["Which gas do humans need?",["Oxygen","Carbon Dioxide","Helium","Hydrogen"],0],
+["Plants absorb which gas?",["Oxygen","Carbon Dioxide","Hydrogen","Helium"],1],
+["What is H2O?",["Oxygen","Water","Hydrogen","Salt"],1],
+["Which organ helps us breathe?",["Heart","Lungs","Brain","Stomach"],1],
+["How many bones are in an adult human body approximately?",["106","206","306","406"],1],
+["The Sun is a?",["Planet","Star","Moon","Comet"],1],
+["Earth revolves around the?",["Moon","Mars","Sun","Venus"],2],
+["Which force pulls objects toward Earth?",["Magnetism","Gravity","Friction","Heat"],1],
+["What do plants need for photosynthesis?",["Light","Plastic","Iron","Sound"],0],
+["Which is a mammal?",["Shark","Dolphin","Crocodile","Frog"],1],
+["Which organ controls the body?",["Heart","Brain","Liver","Lung"],1],
+["Which vitamin is commonly produced with sunlight exposure?",["Vitamin A","Vitamin B","Vitamin C","Vitamin D"],3],
+["What is the boiling point of water at sea level?",["50°C","75°C","100°C","150°C"],2],
+["Which part of a plant absorbs water?",["Flower","Root","Fruit","Leaf"],1],
+["What is the nearest star to Earth?",["Moon","Sun","Mars","Sirius"],1],
+["Which material is attracted to a magnet?",["Wood","Iron","Glass","Paper"],1],
+["Sound travels fastest through?",["Vacuum","Solids","Space","Nothing"],1],
+["Which gas is most abundant in Earth's atmosphere?",["Oxygen","Nitrogen","Carbon dioxide","Hydrogen"],1],
+["What is the center of an atom called?",["Electron","Nucleus","Cell","Molecule"],1],
+["Which blood cells fight infections?",["Red cells","White cells","Platelets","Plasma"],1],
+["Which organ filters blood?",["Kidney","Heart","Lung","Brain"],0],
+["What is a baby frog called?",["Cub","Tadpole","Calf","Pup"],1],
+["Which sense organ detects sound?",["Eye","Ear","Nose","Skin"],1],
+["What is Earth’s natural satellite?",["Sun","Moon","Mars","Venus"],1],
+["Which planet is largest?",["Earth","Mars","Jupiter","Mercury"],2],
+["Which animal is known for laying eggs and being a mammal?",["Platypus","Lion","Horse","Whale"],0],
+["What gives plants their green color?",["Melanin","Chlorophyll","Hemoglobin","Keratin"],1]
+];
+
+science.forEach(x=>add(x[0],x[1],x[2],"Science"));
+
+
+/* COMPUTER */
+
+const computer=[
+["What does CPU stand for?",["Central Processing Unit","Computer Personal Unit","Central Power Unit","Control Program Unit"],0],
+["Which language structures webpages?",["HTML","CSS","Python","SQL"],0],
+["Which language styles webpages?",["HTML","CSS","Python","SQL"],1],
+["What does RAM stand for?",["Random Access Memory","Read Access Machine","Rapid Action Memory","Run Access Module"],0],
+["Which device is used to type?",["Monitor","Keyboard","Speaker","Printer"],1],
+["Which device displays images?",["Keyboard","Mouse","Monitor","Microphone"],2],
+["What is a browser used for?",["Browsing websites","Cooking","Printing food","Charging phones"],0],
+["Which is a web browser?",["Chrome","Windows","Linux","Android"],0],
+["What does URL mean?",["Uniform Resource Locator","Universal Read Link","User Resource List","Uniform Random Link"],0],
+["What does HTML stand for?",["HyperText Markup Language","HighText Machine Language","Hyper Tool Markup Link","Home Tool Markup Language"],0],
+["What does CSS stand for?",["Cascading Style Sheets","Computer Style System","Creative Sheet Software","Colorful Style System"],0],
+["Which symbol is used for JavaScript comments?",["//","##","@@","%%"],0],
+["Which is a programming language?",["Python","HTML","CSS","JPEG"],0],
+["Which stores files permanently?",["RAM","SSD","CPU","Keyboard"],1],
+["What is an operating system?",["System software","A keyboard","A cable","A game"],0],
+["Which company develops Windows?",["Apple","Microsoft","Google","Samsung"],1],
+["Which is an input device?",["Mouse","Monitor","Speaker","Projector"],0],
+["Which is an output device?",["Keyboard","Mouse","Monitor","Scanner"],2],
+["What is Wi-Fi used for?",["Wireless networking","Cooking","Printing money","Cooling computers"],0],
+["What does AI stand for?",["Artificial Intelligence","Automatic Internet","Advanced Input","Artificial Internet"],0],
+["Which is a search engine?",["Google","Windows","HTML","Bluetooth"],0],
+["Which key removes characters?",["Shift","Backspace","Ctrl","Alt"],1],
+["Which key creates a space?",["Enter","Spacebar","Tab","Esc"],1],
+["Which file extension is used for HTML?",[".html",".jpg",".mp3",".exe"],0],
+["Which file extension is commonly used for CSS?",[".css",".doc",".png",".mp4"],0],
+["Which file extension is used for JavaScript?",[".js",".java",".py",".css"],0],
+["What does USB stand for?",["Universal Serial Bus","United System Board","User Storage Box","Universal System Base"],0],
+["Which is used to move the pointer?",["Mouse","Printer","Speaker","RAM"],0],
+["What is a password used for?",["Security","Music","Printing","Drawing"],0],
+["What does PDF commonly stand for?",["Portable Document Format","Personal Data File","Program Document Form","Public Data Format"],0]
+];
+
+computer.forEach(x=>add(x[0],x[1],x[2],"Computer"));
+
+
+/* ENGLISH */
+
+const english=[
+["Which word is an adjective?",["Beautiful","Run","Teacher","Quickly"],0],
+["What is the opposite of ancient?",["Old","Modern","Historic","Past"],1],
+["Which is a noun?",["Happiness","Quickly","Run","Beautiful"],0],
+["Which is a verb?",["Run","Blue","Table","Happy"],0],
+["Which is an adverb?",["Quickly","Quick","Book","Blue"],0],
+["What is the plural of child?",["Childs","Children","Childes","Child"],1],
+["What is the plural of mouse?",["Mouses","Mouse","Mice","Meese"],2],
+["Which sentence is correct?",["He go school","He goes to school","He going school","He gone school"],1],
+["What is the opposite of difficult?",["Hard","Easy","Heavy","Strong"],1],
+["What is a synonym of happy?",["Sad","Joyful","Angry","Weak"],1],
+["What is a synonym of big?",["Small","Large","Short","Thin"],1],
+["Which word is a pronoun?",["He","House","Run","Blue"],0],
+["Which punctuation ends a question?",[".","!", "?", ","],2],
+["What is the past tense of go?",["Goed","Gone","Went","Going"],2],
+["What is the past tense of eat?",["Eated","Ate","Eating","Eaten"],1],
+["Which is a conjunction?",["And","Beautiful","Quickly","Table"],0],
+["Which is a preposition?",["Under","Happy","Run","Book"],0],
+["What is the opposite of early?",["Fast","Late","Soon","Quick"],1],
+["What is the opposite of strong?",["Powerful","Weak","Hard","Tall"],1],
+["Which word means very small?",["Huge","Tiny","Massive","Large"],1],
+["Which is a proper noun?",["city","Pakistan","country","school"],1],
+["Which word is spelled correctly?",["Beautiful","Beautifull","Beutiful","Beautifal"],0],
+["What is the comparative of good?",["Gooder","Better","Best","More good"],1],
+["What is the superlative of good?",["Goodest","Better","Best","Well"],2],
+["Which sentence uses a capital correctly?",["ali lives in swat","Ali lives in Swat","ALI lives in swat","ali Lives in Swat"],1]
+];
+
+english.forEach(x=>add(x[0],x[1],x[2],"English"));
+
+
+/* GENERAL KNOWLEDGE */
+
+const gk=[
+["What is the capital of Pakistan?",["Lahore","Islamabad","Karachi","Peshawar"],1],
+["How many continents are there?",["5","6","7","8"],2],
+["Which is the largest ocean?",["Atlantic","Indian","Arctic","Pacific"],3],
+["Which is the largest continent?",["Africa","Asia","Europe","Australia"],1],
+["How many days are in a leap year?",["365","366","364","360"],1],
+["How many months are in a year?",["10","11","12","13"],2],
+["How many hours are in a day?",["12","18","24","48"],2],
+["How many minutes are in an hour?",["30","45","60","90"],2],
+["Which is the fastest land animal?",["Lion","Cheetah","Horse","Tiger"],1],
+["Which is the largest land animal?",["Elephant","Giraffe","Rhino","Hippo"],0],
+["Which country is famous for the Eiffel Tower?",["Italy","France","Spain","Germany"],1],
+["Which city is called the City of Lights?",["Paris","London","Rome","Berlin"],0],
+["Which is the smallest continent?",["Asia","Europe","Australia","Africa"],2],
+["Which is the largest country by area?",["China","Canada","Russia","USA"],2],
+["Which is the smallest prime number?",["0","1","2","3"],2],
+["How many sides does a triangle have?",["2","3","4","5"],1],
+["How many sides does a square have?",["3","4","5","6"],1],
+["Which color is made by mixing red and blue?",["Green","Purple","Orange","Yellow"],1],
+["Which instrument has keys?",["Piano","Drum","Flute","Guitar"],0],
+["Which sport uses a bat and ball?",["Football","Cricket","Swimming","Boxing"],1],
+["Which planet is known for its rings?",["Mars","Saturn","Mercury","Earth"],1],
+["Which is Earth's largest continent?",["Africa","Asia","Europe","Australia"],1],
+["Which ocean lies between Africa and Australia?",["Atlantic","Indian","Arctic","Pacific"],1],
+["What is the currency of Japan?",["Dollar","Yen","Euro","Pound"],1],
+["What is the currency of the UK?",["Dollar","Pound","Yen","Rupee"],1]
+];
+
+gk.forEach(x=>add(x[0],x[1],x[2],"GK"));
+
+
+/* GEOGRAPHY */
+
+const geography=[
+["Which is the longest river commonly taught as the world's longest?",["Nile","Amazon","Indus","Yangtze"],0],
+["Which mountain is the highest above sea level?",["K2","Everest","Nanga Parbat","Denali"],1],
+["Which country has the city of Karachi?",["India","Pakistan","Iran","Nepal"],1],
+["Which desert is in North Africa?",["Gobi","Sahara","Thar","Atacama"],1],
+["Which continent is Pakistan in?",["Europe","Asia","Africa","Australia"],1],
+["Which is the largest desert in the world by area including polar deserts?",["Sahara","Antarctic Desert","Gobi","Arabian"],1],
+["Which ocean is east of Africa?",["Pacific","Indian","Atlantic","Arctic"],1],
+["Which ocean is west of North America?",["Atlantic","Pacific","Indian","Arctic"],1],
+["Which country is shaped like a boot?",["France","Italy","Spain","Greece"],1],
+["Which river flows through Egypt?",["Nile","Indus","Amazon","Danube"],0],
+["Which is the capital of Khyber Pakhtunkhwa?",["Swat","Peshawar","Mardan","Kohat"],1],
+["Which sea is west of Saudi Arabia?",["Red Sea","Arabian Sea","Black Sea","Caspian Sea"],0],
+["Which country is directly east of Pakistan?",["Iran","India","Turkey","Afghanistan"],1],
+["Which country is west of Pakistan?",["China","India","Iran","Nepal"],2],
+["Which country is north of Pakistan?",["Sri Lanka","China","Oman","Iraq"],1],
+["Which is a natural feature?",["Mountain","Computer","Road","Building"],0],
+["What is a group of islands called?",["Archipelago","Valley","Plateau","Desert"],0],
+["What is land surrounded by water called?",["Island","Valley","Plain","Hill"],0],
+["What is water surrounded by land called?",["Lake","Mountain","Island","Desert"],0],
+["Which imaginary line divides Earth into Northern and Southern Hemispheres?",["Equator","Prime Meridian","Tropic of Cancer","Arctic Circle"],0]
+];
+
+geography.forEach(x=>add(x[0],x[1],x[2],"Geography"));
+
+
+/* HISTORY */
+
+const history=[
+["The ancient pyramids are strongly associated with which civilization?",["Egyptian","Roman","Viking","Mongol"],0],
+["Which ancient civilization built the Colosseum?",["Roman","Egyptian","Mayan","Chinese"],0],
+["Who is associated with the theory of relativity?",["Newton","Einstein","Darwin","Galileo"],1],
+["Who is associated with the law of gravity?",["Newton","Einstein","Tesla","Edison"],0],
+["Who developed the theory of evolution by natural selection?",["Darwin","Newton","Einstein","Pasteur"],0],
+["Which civilization developed democracy in ancient Athens?",["Greek","Roman","Egyptian","Persian"],0],
+["The Great Wall is associated with which country?",["China","India","Japan","Korea"],0],
+["Which empire was centered in Rome?",["Roman Empire","Ottoman Empire","Mali Empire","Aztec Empire"],0],
+["Which invention is associated with Johannes Gutenberg?",["Printing press","Telephone","Airplane","Radio"],0],
+["Who is associated with the invention of the telephone?",["Alexander Graham Bell","Newton","Darwin","Einstein"],0],
+["Who is famous for inventing practical electric light bulbs?",["Thomas Edison","Newton","Bell","Darwin"],0],
+["Which ancient people used hieroglyphics?",["Egyptians","Romans","Vikings","Greeks"],0],
+["Which city was the center of the ancient Olympic Games?",["Olympia","Rome","Paris","London"],0],
+["Which empire was ruled by many Ottoman sultans?",["Ottoman Empire","Roman Empire","Mali Empire","Inca Empire"],0],
+["Which ancient civilization lived in parts of Central America?",["Maya","Roman","Viking","Persian"],0]
+];
+
+history.forEach(x=>add(x[0],x[1],x[2],"History"));
+
+
+/* ISLAMIYAT */
+
+const islamiyat=[
+["How many pillars of Islam are there?",["3","4","5","6"],2],
+["How many daily prayers are obligatory?",["3","4","5","6"],2],
+["In which month do Muslims fast?",["Muharram","Ramadan","Rajab","Safar"],1],
+["What is the direction Muslims face during prayer called?",["Qiblah","Hijrah","Sunnah","Adhan"],0],
+["What is the Islamic declaration of faith called?",["Shahadah","Zakah","Hajj","Sawm"],0],
+["What is obligatory charity called?",["Zakah","Sawm","Hajj","Adhan"],0],
+["What is fasting in Ramadan called?",["Sawm","Zakah","Hajj","Shahadah"],0],
+["What is the pilgrimage to Makkah called?",["Hajj","Sawm","Zakah","Wudu"],0],
+["What is the holy book of Islam?",["Quran","Torah","Bible","Vedas"],0],
+["Which city is the Kaaba located in?",["Madinah","Makkah","Jerusalem","Cairo"],1],
+["Which city is home to Masjid an-Nabawi?",["Makkah","Madinah","Riyadh","Jeddah"],1],
+["What is the call to prayer called?",["Adhan","Khutbah","Salah","Sawm"],0],
+["What is ablution before prayer called?",["Wudu","Hajj","Zakah","Sawm"],0],
+["How many times do Muslims pray each day?",["3","4","5","7"],2],
+["What is the Islamic calendar based on?",["Lunar cycle","Solar year only","Seasons","Tides"],0],
+["Which month comes after Ramadan?",["Shawwal","Muharram","Rajab","Safar"],0],
+["What is the Friday congregational prayer called?",["Jumu'ah","Tahajjud","Eid","Tarawih"],0],
+["What is the festival after Ramadan called?",["Eid al-Fitr","Eid al-Adha","Ashura","Mawlid"],0],
+["What is the festival associated with Hajj called?",["Eid al-Adha","Eid al-Fitr","Ashura","Jumu'ah"],0],
+["Which is one of the five pillars of Islam?",["Salah","History","Geography","Science"],0]
+];
+
+islamiyat.forEach(x=>add(x[0],x[1],x[2],"Islamiyat"));
+
+
+/* ---------- STATE ---------- */
+
+let state=JSON.parse(localStorage.getItem("brainBattle4"))||{
+ name:"",
+ role:"student",
+ xp:0,
+ coins:100,
+ level:1,
+ games:0,
+ best:0,
+ streak:0,
+ correct:0,
+ wrong:0,
+ theme:"dark"
+};
+
+let currentQuestions=[];
+let currentIndex=0;
+let currentScore=0;
+let quizTimer;
+let timeLeft=15;
+
+
+/* ---------- LOGIN ---------- */
+
+function login(){
+
+let name=document.getElementById("loginName").value.trim();
+
+if(!name){
+ showToast("⚠️ Enter your name");
+ return;
+}
+
+state.name=name;
+state.role=document.getElementById("loginRole").value;
+
+save();
+
+document.getElementById("loginScreen").style.display="none";
+
+showToast("👋 Welcome "+name+"!");
+
+}
+
+
+function logout(){
+
+state.name="";
+save();
+location.reload();
+
+}
+
+
+/* ---------- NAVIGATION ---------- */
+
+const titles={
+home:"Dashboard",
+quiz:"Quiz Arena",
+ai:"AI Tutor",
+study:"Study Room",
+analytics:"Analytics",
+leaderboard:"Leaderboard",
+profile:"Profile",
+teacher:"Teacher Dashboard",
+settings:"Settings"
+};
+
+function go(id,button){
+
+document.querySelectorAll(".page")
+.forEach(p=>p.classList.remove("active"));
+
+document.getElementById(id).classList.add("active");
+
+document.getElementById("pageTitle").textContent=titles[id];
+
+document.querySelectorAll(".nav button")
+.forEach(b=>b.classList.remove("active"));
+
+if(button)button.classList.add("active");
+
+closeMobile();
+
+window.scrollTo(0,0);
+
+updateUI();
+
+}
+
+function openMobile(){
+ document.getElementById("mobileNav").style.display="block";
+}
+
+function closeMobile(){
+ document.getElementById("mobileNav").style.display="none";
+}
+
+
+/* ---------- QUIZ ---------- */
+
+function startQuiz(){
+
+let subject=document.getElementById("quizSubject").value;
+let count=Number(document.getElementById("quizCount").value);
+
+let pool=subject==="mixed"
+?questions
+:questions.filter(q=>q.c===subject);
+
+pool=[...pool].sort(()=>Math.random()-0.5);
+
+currentQuestions=pool.slice(0,Math.min(count,pool.length));
+
+currentIndex=0;
+currentScore=0;
+
+document.getElementById("quizSetup").style.display="none";
+document.getElementById("quizResult").style.display="none";
+document.getElementById("quizArea").style.display="block";
+
+showQuestion();
+
+}
+
+
+function showQuestion(){
+
+clearInterval(quizTimer);
+
+if(currentIndex>=currentQuestions.length){
+ finishQuiz();
+ return;
+}
+
+let q=currentQuestions[currentIndex];
+
+document.getElementById("qNum").textContent=
+(currentIndex+1)+"/"+currentQuestions.length;
+
+document.getElementById("quizQuestion").textContent=q.q;
+
+document.getElementById("qScore").textContent=currentScore;
+
+document.getElementById("qProgress").style.width=
+(currentIndex/currentQuestions.length*100)+"%";
+
+let box=document.getElementById("quizAnswers");
+box.innerHTML="";
+
+q.o.forEach((option,index)=>{
+
+let b=document.createElement("button");
+
+b.className="answer";
+
+b.textContent=String.fromCharCode(65+index)+". "+option;
+
+b.onclick=()=>answerQuestion(index,b);
+
+box.appendChild(b);
+
+});
+
+timeLeft=15;
+
+document.getElementById("qTimer").textContent=timeLeft;
+
+quizTimer=setInterval(()=>{
+
+timeLeft--;
+
+document.getElementById("qTimer").textContent=timeLeft;
+
+if(timeLeft<=0){
+
+clearInterval(quizTimer);
+answerQuestion(-1,null);
+
+}
+
+},1000);
+
+}
+
+
+function answerQuestion(index,button){
+
+clearInterval(quizTimer);
+
+let q=currentQuestions[currentIndex];
+
+let buttons=document.querySelectorAll("#quizAnswers .answer");
+
+buttons.forEach(b=>b.disabled=true);
+
+if(index===q.a){
+
+if(button)button.classList.add("correct");
+
+currentScore+=10;
+state.correct++;
+state.coins+=2;
+state.streak++;
+
+showToast("✅ Correct! +10 XP");
+
+}else{
+
+if(button)button.classList.add("wrong");
+
+if(buttons[q.a])buttons[q.a].classList.add("correct");
+
+state.wrong++;
+state.streak=0;
+
+showToast("❌ Wrong answer");
+
+}
+
+setTimeout(()=>{
+
+currentIndex++;
+showQuestion();
+
+},450);
+
+}
+
+
+function finishQuiz(){
+
+clearInterval(quizTimer);
+
+state.games++;
+state.xp+=currentScore;
+
+if(currentScore>state.best)
+state.best=currentScore;
+
+while(state.xp>=state.level*100){
+ state.level++;
+ state.coins+=20;
+}
+
+save();
+
+document.getElementById("quizArea").style.display="none";
+document.getElementById("quizResult").style.display="block";
+
+document.getElementById("quizFinalScore").textContent=
+currentScore;
+
+let total=state.correct+state.wrong;
+
+let accuracy=total
+?Math.round(state.correct/total*100)
+:0;
+
+document.getElementById("quizResultText").textContent=
+"Quiz completed! Overall accuracy: "+accuracy+"%";
+
+}
+
+
+function resetQuiz(){
+
+document.getElementById("quizResult").style.display="none";
+document.getElementById("quizSetup").style.display="block";
+
+}
+
+
+function quitQuiz(){
+
+clearInterval(quizTimer);
+resetQuiz();
+
+}
+
+
+/* ---------- AI TUTOR ---------- */
+
+function askAI(){
+
+let input=document.getElementById("aiInput");
+let text=input.value.trim();
+
+if(!text)return;
+
+addMessage(text,"user");
+input.value="";
+
+setTimeout(()=>{
+
+addMessage(getTutorAnswer(text.toLowerCase()),"ai");
+
+},350);
+
+}
+
+
+function addMessage(text,type){
+
+let chat=document.getElementById("chat");
+
+let div=document.createElement("div");
+
+div.className="message "+type;
+div.textContent=text;
+
+chat.appendChild(div);
+
+chat.scrollTop=chat.scrollHeight;
+
+}
+
+
+function getTutorAnswer(q){
+
+if(q.includes("html"))
+return "HTML is used to structure webpages. Headings, paragraphs, images, links and forms can be created with HTML.";
+
+if(q.includes("css"))
+return "CSS is used to style webpages. It controls colors, fonts, spacing, layouts and responsive design.";
+
+if(q.includes("photosynthesis"))
+return "Photosynthesis is the process in which green plants use light energy to make food from water and carbon dioxide.";
+
+if(q.includes("fraction"))
+return "A fraction represents a part of a whole. In 1/2, 1 is the numerator and 2 is the denominator.";
+
+if(q.includes("cpu"))
+return "CPU means Central Processing Unit. It processes instructions and performs calculations in a computer.";
+
+if(q.includes("gravity"))
+return "Gravity is a force that attracts objects toward one another. Earth's gravity pulls objects toward its center.";
+
+if(q.includes("pakistan"))
+return "Pakistan is a country in South Asia. Its capital is Islamabad.";
+
+if(q.includes("islam"))
+return "Islam has five pillars: Shahadah, Salah, Zakah, Sawm and Hajj.";
+
+if(q.includes("math"))
+return "Mathematics involves numbers, patterns, shapes, calculations and logical reasoning. Try the Math Quiz in Quiz Arena.";
+
+return "Great question! This demo tutor contains explanations for several common study topics. A real AI API can later be connected for much broader answers.";
+
+}
+
+
+/* ---------- STUDY ---------- */
+
+function subject(name){
+
+let notes={
+Mathematics:"Mathematics includes numbers, operations, patterns, geometry and logical reasoning.",
+Science:"Science studies the natural world through observation, experiments and evidence.",
+Computer:"Computer science covers hardware, software, programming, networks and digital technology.",
+English:"English learning includes grammar, vocabulary, reading, writing and communication.",
+Geography:"Geography studies Earth's physical features, places, environments and people.",
+History:"History studies events, civilizations, people and changes from the past.",
+Islamiyat:"Islamiyat covers Islamic beliefs, worship, history, ethics and important concepts."
+};
+
+document.getElementById("studyContent").innerHTML=`
+
+<div class="card">
+
+<h2>📖 ${name}</h2>
+
+<p class="muted" style="margin-top:12px">
+${notes[name]}
+</p>
+
+</div>
+
+<div class="card">
+
+<h2>📝 Quick Practice</h2>
+
+<p class="muted" style="margin:8px 0 15px">
+Test your knowledge of ${name}.
+</p>
+
+<button class="btn"
+onclick="startSubjectQuiz('${name}')">
+🎮 Start ${name} Quiz
+</button>
+
+</div>
+
+`;
+
+}
+
+
+function startSubjectQuiz(name){
+
+document.getElementById("quizSubject").value=
+name==="Mathematics"?"Math":name;
+
+go("quiz");
+
+startQuiz();
+
+}
+
+
+/* ---------- LEADERBOARD ---------- */
+
+function renderLeaderboard(){
+
+let players=[
+{name:"Brain Master",level:15,xp:980},
+{name:"Quiz King",level:12,xp:850},
+{name:"Smart Player",level:9,xp:720},
+{name:"Fast Thinker",level:7,xp:590},
+{name:state.name||"You",level:state.level,xp:state.xp}
+];
+
+players.sort((a,b)=>b.xp-a.xp);
+
+document.getElementById("leaderRows").innerHTML=
+players.map((p,i)=>`
+
+<tr>
+<td>${i===0?"🥇":i===1?"🥈":i===2?"🥉":i+1}</td>
+<td>${p.name}</td>
+<td>${p.level}</td>
+<td>⭐ ${p.xp}</td>
+</tr>
+
+`).join("");
+
+}
+
+
+/* ---------- UI ---------- */
+
+function updateUI(){
+
+document.getElementById("topName").textContent=
+state.name||"Student";
+
+document.getElementById("topRole").textContent=
+state.role==="teacher"?"Teacher":"Student";
+
+document.getElementById("xp").textContent=state.xp;
+document.getElementById("coins").textContent=state.coins;
+document.getElementById("streak").textContent=state.streak;
+document.getElementById("games").textContent=state.games;
+document.getElementById("best").textContent=state.best;
+document.getElementById("level").textContent=state.level;
+
+let previous=(state.level-1)*100;
+let progress=Math.min(100,Math.max(0,state.xp-previous));
+
+document.getElementById("xpBar").style.width=progress+"%";
+
+document.getElementById("levelText").textContent=
+Math.round(progress)+" / 100 XP";
+
+document.getElementById("profileName").textContent=
+state.name||"Student";
+
+document.getElementById("profileLevel").textContent=state.level;
+document.getElementById("profileCoins").textContent=state.coins;
+document.getElementById("profileGames").textContent=state.games;
+
+document.getElementById("settingsName").textContent=
+state.name||"Student";
+
+let total=state.correct+state.wrong;
+
+let accuracy=total
+?Math.round(state.correct/total*100)
+:0;
+
+document.getElementById("accuracy").textContent=accuracy+"%";
+document.getElementById("analyticsCorrect").textContent=state.correct;
+document.getElementById("analyticsWrong").textContent=state.wrong;
+
+document.getElementById("questionTotal").textContent=questions.length;
+
+document.body.style.setProperty(
+"--bg",
+state.theme==="light"?"#f1f4fc":"#070b18"
+);
+
+if(state.theme==="light"){
+ document.body.style.color="#151a29";
+}else{
+ document.body.style.color="#fff";
+}
+
+renderLeaderboard();
+
+}
+
+
+/* ---------- THEME ---------- */
+
+function toggleTheme(){
+
+state.theme=state.theme==="dark"?"light":"dark";
+
+if(state.theme==="light"){
+
+document.documentElement.style.setProperty("--bg","#f1f4fc");
+document.documentElement.style.setProperty("--card","#ffffff");
+document.documentElement.style.setProperty("--card2","#edf1fb");
+document.documentElement.style.setProperty("--border","#d7deef");
+document.documentElement.style.setProperty("--text","#151a29");
+
+}else{
+
+document.documentElement.style.setProperty("--bg","#070b18");
+document.documentElement.style.setProperty("--card","#111a31");
+document.documentElement.style.setProperty("--card2","#192541");
+document.documentElement.style.setProperty("--border","#2c3b64");
+document.documentElement.style.setProperty("--text","#fff");
+
+}
+
+save();
+
+}
+
+
+/* ---------- ANNOUNCEMENT ---------- */
+
+function postAnnouncement(){
+
+let input=document.getElementById("announcement");
+
+if(!input.value.trim()){
+ showToast("⚠️ Write something first");
+ return;
+}
+
+showToast("📢 Announcement published!");
+input.value="";
+
+}
+
+
+/* ---------- RESET ---------- */
+
+function resetProgress(){
+
+if(!confirm("Reset all Brain Battle progress?"))return;
+
+localStorage.removeItem("brainBattle4");
+location.reload();
+
+}
+
+
+/* ---------- SAVE ---------- */
+
+function save(){
+
+localStorage.setItem(
+"brainBattle4",
+JSON.stringify(state)
+);
+
+updateUI();
+
+}
+
+
+/* ---------- TOAST ---------- */
+
+function showToast(message){
+
+let toast=document.getElementById("toast");
+
+toast.textContent=message;
+toast.style.display="block";
+
+setTimeout(()=>{
+toast.style.display="none";
+},1800);
+
+}
+
+
+/* ---------- START ---------- */
+
+if(!state.name){
+
+document.getElementById("loginScreen")
+.style.display="flex";
+
+}
+
+updateUI();
+
+</script>
+
+</body>
+</html>
